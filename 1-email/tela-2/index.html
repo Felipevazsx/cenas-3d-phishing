@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+/*BASE*/
+      #resto { visibility:hidden; }
+      .body p { white-space:pre-wrap; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="5.4" data-width="1080" data-height="1920" data-fps="60">
+      <div id="janela" class="win clip" data-start="0" data-duration="5.4" data-track-index="0">
+        <div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="wtitle">Caixa de entrada</span></div>
+        <div class="head">
+          <div class="row"><span class="k">DE</span><span class="v">Marina Couto, Diretora Financeira</span></div>
+          <div class="row subj"><span class="k">ASSUNTO</span><span class="v">Pagamento do fornecedor, preciso hoje</span></div>
+        </div>
+        <div class="body">
+          <p><span id="feito"></span><span id="resto"></span></p>
+        </div>
+        <div class="foot"><span class="chip" id="c1">0 erros de português</span><span class="chip y" id="c2">tom da diretoria</span></div>
+      </div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const TXT = "Oi, tudo bem?\n\nEstou entrando em reunião com o conselho e preciso que você libere o pagamento do fornecedor ainda hoje, antes das 16h.\n\nNão consigo atender ligação agora. Obrigada, Marina";
+      const feito = document.getElementById("feito"), resto = document.getElementById("resto");
+      const o = { n: 0 };
+      const pinta = () => { const k = Math.round(o.n); feito.textContent = TXT.slice(0, k); resto.textContent = TXT.slice(k); };
+      pinta();
+      // o texto se escreve sozinho, como a ferramenta gerando o e-mail
+      tl.to(o, { n: TXT.length, duration: 2.5, ease: "none", onUpdate: pinta }, 0.2);
+      gsap.set(["#c1", "#c2"], { opacity: 0 });
+      tl.set("#c1", { opacity: 1 }, 2.9);
+      tl.set("#c2", { opacity: 1 }, 3.4);
+      tl.to({}, { duration: 5.4 }, 0);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
