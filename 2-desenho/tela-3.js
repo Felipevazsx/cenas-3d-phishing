@@ -38,7 +38,7 @@ function screen(t, pressed, n) {
   ctx.fillStyle = "#12172a"; ctx.font = "700 44px 'Segoe UI', Arial"; ctx.fillText("De: Diretoria", 70, 296);
   ctx.fillStyle = "#4a5266"; ctx.font = "500 40px 'Segoe UI', Arial";
   ["Preciso que confirme", "o pagamento AGORA.", "Não ligue, estou em", "reunião. Clique aqui:"].forEach((l, i) => ctx.fillText(l, 70, 372 + i * 58));
-  ctx.fillStyle = "#2f4fd8"; ctx.font = "600 32px Consolas, monospace"; ctx.fillText("http://diret0ria-pag.xyz", 70, 640);
+  ctx.fillStyle = "#2f4fd8"; ctx.font = "600 32px Consolas, monospace"; ctx.fillText("http://diret0ria-pag.example", 70, 640);
   // contagem decrescente a pressionar
   const left = Math.max(0, 59 - Math.floor(t * 4.6));
   ctx.fillStyle = "#ff3040"; ctx.font = "800 60px 'Segoe UI', Arial"; ctx.textAlign = "center";
